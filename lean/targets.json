@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-042742-F524-CorryCycleSystemMatroidsAreBinary",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Every finite matroid that admits a cycle system is binary.",
+          "title": "Corry et al.’s Conjecture 6.2 on binary matroids and cycle systems",
+          "value": "The unique-union conditions on cycles force representability over the two-element field. Theorem 4.3 establishes this by showing that a cycle system rules out a U(2,4) minor."
+        },
+        "zh": {
+          "statement": "凡具有环系的有限拟阵均为二元拟阵。",
+          "title": "Corry 等人的环系拟阵二元性猜想（猜想 6.2）",
+          "value": "环的唯一并集条件推出二元域上的可表示性。定理 4.3 证明具有环系的拟阵无法包含 U(2,4) 子式，从而得到原猜想的结论。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Scott Corry",
+          "Anton Dochtermann",
+          "Solís McClain",
+          "David Perkinson",
+          "Lixing Yi"
+        ],
+        "locator": "§6.1, Conjecture 6.2, p. 22 (printed and PDF page).",
+        "path": "README.md",
+        "prior_credit": "Scott Corry, Anton Dochtermann, Solís McClain, David Perkinson, and Lixing Yi posed Conjecture 6.2 in arXiv:2509.11460v1 and proved the cycle-system lemmas on deletion, contraction, circuit recovery and components used in the reduction. Anton Dochtermann, Evan Huang, Kai Mawhinney, Suho Oh, and Yuchen Xu proved the full implication in arXiv:2609.13361v1, Theorem 4.3. The same follow-up cites David Perkinson’s 2025 preprint for the circuit-space linear-independence result used in Corollary 4.4.",
+        "revision": "f91ba313ac4bb6ae8d14d9d7b24a3072be2388ae",
+        "sha256": "e2074b1fe6efa30d49a13818f0e4d08a2bc69155d455403e456a53e4634062d1"
+      },
+      "state": "preparing",
+      "target_digest": "ec2674da14b0c9e9774695c5d1b2a5b03b1689384c7ce48c606cab5ee103b953"
+    }
+  }
 }
