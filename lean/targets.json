@@ -24,6 +24,30 @@
           "value": "环的唯一并集条件推出二元域上的可表示性。定理 4.3 证明具有环系的拟阵无法包含 U(2,4) 子式，从而得到原猜想的结论。"
         }
       },
+      "review": {
+        "boundary_cases": "At corank zero the family is empty and the subfamily condition has no instances. Dimension zero, the empty ground set, loops, coloops, and disconnected matroids are allowed.",
+        "correspondence": {
+          "conclusion": "There exist a finite dimension and labelled vectors over ZMod 2 whose linear independence on each ground subset agrees with matroid independence.",
+          "correspondence": "The basis cardinality equals rank, the circuit witnesses give coverage by circuits, and existential uniqueness counts exactly one containing member. The two-element field and finite span identify the vector formulation with binary representability.",
+          "definitions": "Sections 2.1 and 3 define circuits by minimal dependence, cycles by unions, corank by ground size minus rank, and unique union by exactly-one membership. Binary means representable over the two-element field.",
+          "hypotheses": "The target assumes a finite ground set and existence of a finite set of cycles whose size is the corank and whose every nonempty subfamily has dependent unique union.",
+          "reviewer": "site-review-U2M1Lavt2bmAAtEnlEh8ndKZc1OuY8VYnE8pE6QnV7M",
+          "scope": "The goal ranges over all finite matroids from Conjecture 6.2. Sections 6.1–6.5 contain additional classification, counting, activity, and algebraic questions with distinct coordinates.",
+          "source_statement": "Corry et al., arXiv:2509.11460v1, §6.1, Conjecture 6.2, p. 22, state that all matroids with cycle systems are binary. Section 2.1 fixes finite ground sets."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines its own circuit, cycle, unique-union, cycle-system, and binary predicates using Mathlib matroids, sets and linear independence.",
+        "domains": "The ambient type is universe-polymorphic. Finiteness is on M.E. Cycle members and subfamilies are sets, and the vector field is ZMod 2.",
+        "evidence": {
+          "audit_sha256": "0bcc5595a2522cdcf2356c157a9c25d9f05e98fa7974b710d3750b797998123e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a1869b5440713ec04ebbff6ca75f7f7911efa978dc0123000c72acc127688d75"
+        },
+        "nonvacuity": "The one-element loop matroid has corank one and admits the family whose only member is the singleton loop circuit. Its only nonempty subfamily has that dependent circuit as unique union.",
+        "preparer": "site-publication-f91ba313ac4bb6ae8d14d9d7b24a3072be2388ae",
+        "reviewer": "site-review-U2M1Lavt2bmAAtEnlEh8ndKZc1OuY8VYnE8pE6QnV7M",
+        "source_sha256": "e2074b1fe6efa30d49a13818f0e4d08a2bc69155d455403e456a53e4634062d1",
+        "target_digest": "ec2674da14b0c9e9774695c5d1b2a5b03b1689384c7ce48c606cab5ee103b953"
+      },
       "source": {
         "authors": [
           "Scott Corry",
@@ -38,7 +62,7 @@
         "revision": "f91ba313ac4bb6ae8d14d9d7b24a3072be2388ae",
         "sha256": "e2074b1fe6efa30d49a13818f0e4d08a2bc69155d455403e456a53e4634062d1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ec2674da14b0c9e9774695c5d1b2a5b03b1689384c7ce48c606cab5ee103b953"
     }
   }

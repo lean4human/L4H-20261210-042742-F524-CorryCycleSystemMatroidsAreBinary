@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The domain includes the empty ground set and finite matroids with loops, coloops, or several connected components.",
+      "clause": "finite-matroid",
+      "conclusion": "The finite-ground-set premise is part of the implication concluding CorryConjecture62.IsBinary M.",
+      "definitions": "Mathlib’s Matroid provides its ground set M.E, independence, and bases. A basis has cardinality r(M) when M.E is finite.",
+      "dependencies": "The outer quantification uses Mathlib Matroid and Set.Finite from import Mathlib. The displayed rank is used in the corank definition.",
+      "hypotheses": "Finiteness applies to E. The ambient type can be infinite, since the proof obligation refers only to elements of E.",
+      "nonvacuity": "A one-element loop matroid has finite ground and has a cycle system consisting of its singleton circuit.",
+      "quantifiers": "The goal universally quantifies the ambient type and the matroid, then assumes finiteness of the ground set.",
+      "scope_and_credit": "The finite ground set is the convention in Corry et al., arXiv:2509.11460v1, §2.1, p. 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set is independent. A loop forms a circuit of size one, since its only proper subset is empty.",
+      "clause": "circuits",
+      "conclusion": "These three conditions identify exactly the minimal dependent ground subsets used in the source.",
+      "definitions": "CorryConjecture62.IsCircuit combines ground containment, dependence, and independence of every proper subset.",
+      "dependencies": "The definition uses the Mathlib independence predicate and strict inclusion of sets. Ground containment also holds for every tested proper subset.",
+      "hypotheses": "The clause checks dependence of C through negated Mathlib independence and requires strict containment for each D considered.",
+      "nonvacuity": "A singleton loop satisfies the circuit test. A size-two circuit may also occur when two nonloops are parallel.",
+      "quantifiers": "The circuit test applies to every proper subset D of C, and C itself is a subset of the ground set.",
+      "scope_and_credit": "Corry et al., §2.1, p. 5, define circuits by dependence and independence of all proper subsets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty union is allowed by the cycle definition. The singleton subfamily test excludes an empty cycle from a cycle system.",
+      "clause": "cycles",
+      "conclusion": "The coverage condition permits any union of circuits in the finite ground set, including unions with overlaps.",
+      "definitions": "CorryConjecture62.IsCycle gives exactly the coverage condition for C to be the union of its contained circuits.",
+      "dependencies": "The coverage witnesses use CorryConjecture62.IsCircuit. CorryConjecture62.IsCycleSystem tests this condition for each member.",
+      "hypotheses": "Each covering D satisfies IsCircuit and lies in C. Its membership witness puts e in the matroid ground set.",
+      "nonvacuity": "A singleton loop circuit is a cycle. A union of distinct circuits is also covered element by element.",
+      "quantifiers": "For every element e of C, there is a circuit D contained in C that contains that element.",
+      "scope_and_credit": "The union-of-circuits definition is in Corry et al., §2.1, p. 5, and is used in Definition 3.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Corank zero yields the empty family. A finite positive-corank matroid needs exactly that many distinct members.",
+      "clause": "corank-cardinality",
+      "conclusion": "The equality fixes precisely the source corank and the member test requires cycles for the entire family.",
+      "definitions": "Every basis has size r(M). Set.ncard identifies the number of distinct members of F with |E| minus that basis size.",
+      "dependencies": "Mathlib IsBase and Set.ncard supply the basis and cardinalities. Finite E gives finitely many subsets, so the family finiteness is automatic for source cycle families.",
+      "hypotheses": "Finite E and B contained in E make both cardinalities ordinary natural numbers with B.ncard at most M.E.ncard. F is finite.",
+      "nonvacuity": "In the one-loop matroid the empty basis gives corank one, and the family whose only member is the loop circuit has size one.",
+      "quantifiers": "There exists a basis B for the cardinality test, and every member C of the set F must satisfy IsCycle.",
+      "scope_and_credit": "The source defines corank in §2.1, p. 5, and uses precisely that size in Definition 3.3(1), p. 8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subfamily has empty unique union. An element occurring in three chosen members fails the uniqueness test.",
+      "clause": "unique-union",
+      "conclusion": "The comprehension computes the unique union used for dependence in the cycle-system definition.",
+      "definitions": "The result contains an element exactly when one distinct member contains it. Multiplicity one is the defining condition.",
+      "dependencies": "The comprehension uses existential uniqueness over sets. Ground containment at the call site follows from the witnesses in IsCycle.",
+      "hypotheses": "The call in IsCycleSystem takes a subfamily of F. Each member of F is a cycle lying in M.E, so every element returned lies in E.",
+      "nonvacuity": "For a singleton subfamily the unique union is its sole member. This yields the loop circuit for the one-loop example.",
+      "quantifiers": "For each element, the existential uniqueness test ranges over the members of the input subfamily.",
+      "scope_and_credit": "Corry et al., Definition 3.1, p. 7, specify multiplicity one. Remark 3.2, p. 8, explains the distinction from symmetric difference.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For F empty, no subfamily triggers the condition. For F nonempty the test rules out an empty unique union for each nonempty S.",
+      "clause": "dependent-subfamilies",
+      "conclusion": "Each such S has a dependent unique union, as required by the second condition on cycle systems.",
+      "definitions": "Dependence of a subset of E is negation of independence. The tested set is the unique union of the selected cycles.",
+      "dependencies": "The dependence predicate is Mathlib M.Indep under negation. CorryConjecture62.uniqueUnion provides the ground subset being tested.",
+      "hypotheses": "The premises are S contained in F and S nonempty. Cycles in F are ground subsets by their circuit witnesses.",
+      "nonvacuity": "For the family consisting solely of a loop circuit, the only nonempty subfamily passes the test because its unique union is that circuit.",
+      "quantifiers": "The universal test covers every nonempty subset of the family, including singleton subfamilies and the entire family when nonempty.",
+      "scope_and_credit": "Corry et al., Definition 3.3(2), p. 8, give the same nonempty-subfamily condition using index subsets of the family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension zero is allowed. A loop can receive the zero vector, and parallel elements can receive equal columns with their labels retained.",
+      "clause": "binary-representation",
+      "conclusion": "Matroid independence of I and linear independence of the indexed family are equivalent for each ground subset I.",
+      "definitions": "ZMod 2 is the field of two elements. Fin d indexes the coordinates, and LinearIndependent tests the family of columns labelled by I.",
+      "dependencies": "The clause uses the Mathlib field structure on ZMod 2 and Mathlib LinearIndependent. The subtype I preserves the indexing of repeated vectors.",
+      "hypotheses": "Finiteness of E lets any field representation be restricted to the finite-dimensional span of its columns. A function defined on E extends by zero outside E.",
+      "nonvacuity": "The one-loop example is represented in dimension zero. The empty indexed family is linearly independent and the sole nonempty family is dependent.",
+      "quantifiers": "The dimension and vector assignment are existential and shared by all I included in E. Within each I the family is indexed by its elements.",
+      "scope_and_credit": "Corry et al., §2.1, p. 6, give vector matroids and p. 9 recalls the binary criterion. Dochtermann et al., §2.3, p. 5, explicitly define binary by representation over F2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The conclusion applies when the ground is empty, when corank is zero, and when loops or coloops occur.",
+      "clause": "conjecture-6-2",
+      "conclusion": "The implication points from admitting a cycle system to being binary. The full representation biconditional lies inside IsBinary.",
+      "definitions": "The antecedent is existence of a family satisfying IsCycleSystem, and the conclusion IsBinary gives a two-element-field representation.",
+      "dependencies": "The target uses the definitions in frozen Target.lean with Mathlib. No later theorem is imported into the proposition.",
+      "hypotheses": "The hypotheses are ground finiteness and a cycle system. They allow matroids of any finite rank and any connectedness.",
+      "nonvacuity": "The singleton-loop matroid has the one-cycle witness described above, so the source and Lean antecedents are attainable.",
+      "quantifiers": "The implication quantifies every finite-ground matroid and assumes existence of at least one cycle system. The binary witness can depend on M.",
+      "scope_and_credit": "Corry, Dochtermann, McClain, Perkinson and Yi posed Conjecture 6.2 in 2025. Dochtermann, Huang, Mawhinney, Oh and Xu proved this exact implication in Theorem 4.3 of their 2026 paper.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a1869b5440713ec04ebbff6ca75f7f7911efa978dc0123000c72acc127688d75",
+  "repository": "lean4human/L4H-20261210-042742-F524-CorryCycleSystemMatroidsAreBinary",
+  "reviewer_operation": "site-review-U2M1Lavt2bmAAtEnlEh8ndKZc1OuY8VYnE8pE6QnV7M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README states the full implication of Conjecture 6.2 under the finite-ground-set convention of §2.1. Its assumptions account for circuits, cycles, corank, and all nonempty subfamilies under Definitions 3.1 and 3.3. Target.lean quantifies the entire finite-matroid domain and states the same implication, ending in binary representability. Section 3.1(5) gives the equivalent binary criterion and the later paper gives the field definition in §2.3. No source clause is omitted. Theorem 4.3 of the later paper proves this same implication.",
+  "source_digest": "e2074b1fe6efa30d49a13818f0e4d08a2bc69155d455403e456a53e4634062d1",
+  "target_id": "proposition"
+}
