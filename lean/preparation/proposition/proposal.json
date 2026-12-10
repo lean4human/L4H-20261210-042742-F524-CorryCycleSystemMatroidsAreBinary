@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $M$ be a matroid on a finite ground set $E$ with rank $r(M)$.",
+      "id": "finite-matroid",
+      "lean_fragment": "∀ (α : Type u) (M : Matroid α), M.E.Finite →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A circuit is an inclusion-minimal dependent subset of $E$",
+      "id": "circuits",
+      "lean_fragment": "C ⊆ M.E ∧ ¬ M.Indep C ∧ (∀ D : Set α, D ⊂ C → M.Indep D)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A circuit is an inclusion-minimal dependent subset of $E$, and a cycle is a union of circuits.",
+      "id": "cycles",
+      "lean_fragment": "∀ e ∈ C, ∃ D, CorryConjecture62.IsCircuit M D ∧ e ∈ D ∧ D ⊆ C",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A cycle system is a set $\\mathcal C$ of $|E|-r(M)$ cycles",
+      "id": "corank-cardinality",
+      "lean_fragment": "F.Finite ∧\n    (∃ B : Set α, M.IsBase B ∧ F.ncard = M.E.ncard - B.ncard) ∧\n    (∀ C ∈ F, CorryConjecture62.IsCycle M C)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The unique union consists of the elements of $E$ that belong to exactly one member of $\\mathcal S$.",
+      "id": "unique-union",
+      "lean_fragment": "def CorryConjecture62.uniqueUnion {α : Type u} (F : Set (Set α)) : Set α :=\n  {e | ∃! C, C ∈ F ∧ e ∈ C}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every nonempty subfamily $\\mathcal S\\subseteq\\mathcal C$, its unique union is dependent in $M$.",
+      "id": "dependent-subfamilies",
+      "lean_fragment": "∀ S ⊆ F, S.Nonempty → ¬ M.Indep (CorryConjecture62.uniqueUnion S)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A matroid is binary if there are a nonnegative integer $d$ and vectors $v_e\\in\\mathbb F_2^d$ indexed by $e\\in E$ such that, for every $I\\subseteq E$, $I$ is independent in $M$ if and only if the family $(v_e)_{e\\in I}$ is linearly independent over $\\mathbb F_2$.",
+      "id": "binary-representation",
+      "lean_fragment": "∃ d : ℕ, ∃ v : α → (Fin d → ZMod 2),\n    ∀ I : Set α, I ⊆ M.E →\n      (M.Indep I ↔ LinearIndependent (ZMod 2) (fun e : I => v (e : α)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every finite matroid that admits a cycle system is binary.",
+      "id": "conjecture-6-2",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (α : Type u) (M : Matroid α), M.E.Finite →\n    (∃ F : Set (Set α), CorryConjecture62.IsCycleSystem M F) →\n    CorryConjecture62.IsBinary M",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f91ba313ac4bb6ae8d14d9d7b24a3072be2388ae",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement keeps the finite ground set, corank-sized family, and dependent unique unions. It states binary representability as a single family of columns preserving independence on every ground subset.",
+      "credit": "Scott Corry, Anton Dochtermann, Solís McClain, David Perkinson, and Lixing Yi posed Conjecture 6.2 in arXiv:2509.11460v1. Anton Dochtermann, Evan Huang, Kai Mawhinney, Suho Oh, and Yuchen Xu later proved it in arXiv:2609.13361v1, Theorem 4.3.",
+      "motivation": "Conjecture 6.2 asks whether the unique-union conditions on a cycle system force representability over the two-element field. It narrows the classification of matroids that admit cycle systems.",
+      "statement": "Every finite matroid that admits a cycle system is binary.",
+      "title": "Corry et al.’s Conjecture 6.2 on binary matroids and cycle systems"
+    },
+    "zh": {
+      "contribution": "形式化命题保留有限底集、由余秩多个环组成的集合及非空子族唯一并集的相依性，并用一组列向量同时刻画每个底集子集的独立性。",
+      "credit": "Scott Corry、Anton Dochtermann、Solís McClain、David Perkinson、Lixing Yi 在 arXiv:2509.11460v1 提出猜想 6.2。Anton Dochtermann、Evan Huang、Kai Mawhinney、Suho Oh、Yuchen Xu 在 arXiv:2609.13361v1 定理 4.3 证明该猜想。",
+      "motivation": "猜想 6.2 询问环系的唯一并集条件能否推出二元域上的可表示性。肯定结论将环系存在性的分类范围缩小到二元拟阵。",
+      "statement": "凡具有环系的有限拟阵均为二元拟阵。",
+      "title": "Corry 等人的环系拟阵二元性猜想（猜想 6.2）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-042742-F524-CorryCycleSystemMatroidsAreBinary",
+  "review_scope": {
+    "boundary_cases": "At corank zero the family is empty and the subfamily condition has no instances. Dimension zero, the empty ground set, loops, coloops, and disconnected matroids are allowed.",
+    "correspondence": {
+      "conclusion": "There exist a finite dimension and labelled vectors over ZMod 2 whose linear independence on each ground subset agrees with matroid independence.",
+      "correspondence": "The basis cardinality equals rank, the circuit witnesses give coverage by circuits, and existential uniqueness counts exactly one containing member. The two-element field and finite span identify the vector formulation with binary representability.",
+      "definitions": "Sections 2.1 and 3 define circuits by minimal dependence, cycles by unions, corank by ground size minus rank, and unique union by exactly-one membership. Binary means representable over the two-element field.",
+      "hypotheses": "The target assumes a finite ground set and existence of a finite set of cycles whose size is the corank and whose every nonempty subfamily has dependent unique union.",
+      "reviewer": "site-review-U2M1Lavt2bmAAtEnlEh8ndKZc1OuY8VYnE8pE6QnV7M",
+      "scope": "The goal ranges over all finite matroids from Conjecture 6.2. Sections 6.1–6.5 contain additional classification, counting, activity, and algebraic questions with distinct coordinates.",
+      "source_statement": "Corry et al., arXiv:2509.11460v1, §6.1, Conjecture 6.2, p. 22, state that all matroids with cycle systems are binary. Section 2.1 fixes finite ground sets."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines its own circuit, cycle, unique-union, cycle-system, and binary predicates using Mathlib matroids, sets and linear independence.",
+    "domains": "The ambient type is universe-polymorphic. Finiteness is on M.E. Cycle members and subfamilies are sets, and the vector field is ZMod 2.",
+    "nonvacuity": "The one-element loop matroid has corank one and admits the family whose only member is the singleton loop circuit. Its only nonempty subfamily has that dependent circuit as unique union.",
+    "preparer": "site-publication-f91ba313ac4bb6ae8d14d9d7b24a3072be2388ae",
+    "reviewer": "site-review-U2M1Lavt2bmAAtEnlEh8ndKZc1OuY8VYnE8pE6QnV7M",
+    "source_sha256": "e2074b1fe6efa30d49a13818f0e4d08a2bc69155d455403e456a53e4634062d1",
+    "target_digest": "ec2674da14b0c9e9774695c5d1b2a5b03b1689384c7ce48c606cab5ee103b953"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Scott Corry",
+      "Anton Dochtermann",
+      "Solís McClain",
+      "David Perkinson",
+      "Lixing Yi"
+    ],
+    "locator": "§6.1, Conjecture 6.2, p. 22 (printed and PDF page).",
+    "path": "README.md",
+    "prior_credit": "Scott Corry, Anton Dochtermann, Solís McClain, David Perkinson, and Lixing Yi posed Conjecture 6.2 in arXiv:2509.11460v1 and proved the cycle-system lemmas on deletion, contraction, circuit recovery and components used in the reduction. Anton Dochtermann, Evan Huang, Kai Mawhinney, Suho Oh, and Yuchen Xu proved the full implication in arXiv:2609.13361v1, Theorem 4.3. The same follow-up cites David Perkinson’s 2025 preprint for the circuit-space linear-independence result used in Corollary 4.4.",
+    "revision": "f91ba313ac4bb6ae8d14d9d7b24a3072be2388ae",
+    "sha256": "e2074b1fe6efa30d49a13818f0e4d08a2bc69155d455403e456a53e4634062d1"
+  },
+  "source_digest": "e2074b1fe6efa30d49a13818f0e4d08a2bc69155d455403e456a53e4634062d1",
+  "sources": {
+    "README.md": {
+      "sha256": "e2074b1fe6efa30d49a13818f0e4d08a2bc69155d455403e456a53e4634062d1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nuniverse u\n\n/-- A circuit is an inclusion-minimal dependent subset of the ground set. -/\ndef CorryConjecture62.IsCircuit {α : Type u} (M : Matroid α) (C : Set α) : Prop :=\n  C ⊆ M.E ∧ ¬ M.Indep C ∧ (∀ D : Set α, D ⊂ C → M.Indep D)\n\n/-- A cycle is a union of circuits. -/\ndef CorryConjecture62.IsCycle {α : Type u} (M : Matroid α) (C : Set α) : Prop :=\n  ∀ e ∈ C, ∃ D, CorryConjecture62.IsCircuit M D ∧ e ∈ D ∧ D ⊆ C\n\n/-- The elements that occur in exactly one member of the family. -/\ndef CorryConjecture62.uniqueUnion {α : Type u} (F : Set (Set α)) : Set α :=\n  {e | ∃! C, C ∈ F ∧ e ∈ C}\n\n/-- A family of cycles of size equal to the corank with dependent nonempty subfamily unions\n    taken using the unique union operation. -/\ndef CorryConjecture62.IsCycleSystem {α : Type u} (M : Matroid α)\n    (F : Set (Set α)) : Prop :=\n  F.Finite ∧\n    (∃ B : Set α, M.IsBase B ∧ F.ncard = M.E.ncard - B.ncard) ∧\n    (∀ C ∈ F, CorryConjecture62.IsCycle M C) ∧\n    (∀ S ⊆ F, S.Nonempty → ¬ M.Indep (CorryConjecture62.uniqueUnion S))\n\n/-- Independent ground subsets are exactly the linearly independent families of columns. -/\ndef CorryConjecture62.IsBinary {α : Type u} (M : Matroid α) : Prop :=\n  ∃ d : ℕ, ∃ v : α → (Fin d → ZMod 2),\n    ∀ I : Set α, I ⊆ M.E →\n      (M.Indep I ↔ LinearIndependent (ZMod 2) (fun e : I => v (e : α)))\n\n/-- Corry et al., Conjecture 6.2 in arXiv:2509.11460v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (α : Type u) (M : Matroid α), M.E.Finite →\n    (∃ F : Set (Set α), CorryConjecture62.IsCycleSystem M F) →\n    CorryConjecture62.IsBinary M\n",
+    "state": "preparing",
+    "target_digest": "ec2674da14b0c9e9774695c5d1b2a5b03b1689384c7ce48c606cab5ee103b953"
+  },
+  "target_id": "proposition"
+}
